@@ -19,9 +19,28 @@ public:
   }
   char pop(){
     if(isEmpty()) return '\0';
-    char ch = this->str[--len];
+    char ch = this->str[--len];//这个是对应下标--len
     this->str[len] = '\0';
     return ch;
   }
-
+int main(){
+  string str;
+  Stack st; //创建一个栈
+for(int i=0;i<(int)strlen(str);i++){
+  if(str[i] == '('){
+    st.push(str[i]);
+  }
+  else if(str[i]==')'){
+    char ch=st.pop();
+    if(ch!=')'){
+      cout<<"Not Balanced"<<endl;
+      return 0;
+    }
+  }
+}
+if(st.isEmpty()){
+  cout << "Balanced"" << endl;
+}
+return 0;
+}
   
